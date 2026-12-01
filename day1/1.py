@@ -1,6 +1,5 @@
 
 storage = []
-
 with open('day1/input') as f:
     lines = f.readlines()
 
@@ -16,7 +15,6 @@ for i in range(len(storage) - 1):
     check.append([storage[i], count])
     #reset count
     count = 0
-print(check)
 
 #top 3
 def find_max_value(ls):
@@ -35,4 +33,4 @@ def pop_ls(ls, index):
 for i in range(3):
     max_value, max_index = find_max_value(check)
     print(f"Max value: {max_value} with idex: {max_index}")
-    
+    check = pop_ls(check, max_index)
