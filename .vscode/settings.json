@@ -1,0 +1,12 @@
+{
+  "editor.inlineSuggest.enabled": false,
+  "editor.acceptSuggestionOnEnter": "on",
+  "editor.suggestSelection": "first",
+  "github.copilot.enable": {
+    "*": false
+  },
+  "[python]": {
+    "editor.acceptSuggestionOnEnter": "on",
+    "editor.suggestSelection": "first"
+  }
+}
