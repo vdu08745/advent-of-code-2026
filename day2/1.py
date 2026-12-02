@@ -16,7 +16,7 @@ def cal_distance(char1, char2, pattern):
     loc2 = get_location(char2, pattern)
 
     if loc1 > loc2:
-        distance = (len(pattern) - 1) - loc1 + loc2
+        distance = len(pattern) - loc1 + loc2
     elif loc1 == loc2:
         distance = len(pattern)
     else:
