@@ -4,7 +4,7 @@ with open("day2/input") as f:
     code = f.read().strip()
 
 print(code)
-
+code = 'r' + code
 def get_location(char, pattern):
     # get location
     for i in  range(len(pattern)):
