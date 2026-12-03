@@ -21,22 +21,25 @@ def cal_distance(char1, char2, pattern):
 
     return distance
 
-def reverse_string(s):
-    new_s = ''
-    for char in s:
+def reverse_string_keep_first_char(s):
+    new_s = f'{s[0]}'
+    for i in range(len(s)-1, 0, -1):
+        new_s += s[i]
 
+    return new_s
+
+print(reverse_string_keep_first_char('abc'))
 
 
 def sort_code(code, pattern):
-    new_code =''
+
+    pattern = reverse_string_keep_first_char(pattern)
+    new_code = f'r'
     
-    for i in range(len(pattern, 1, -1)):
+    for char in pattern:
         for val in code:
             if char == val:
                 new_code += val
-            else:
-                #find furthest character
-                
 
     return new_code
 
@@ -55,7 +58,7 @@ def main(code):
 
 with open("day2/input") as f:
     code = f.read().strip()
-code = 'r' + code
+
 
 
 
