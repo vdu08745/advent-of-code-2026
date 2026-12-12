@@ -39,6 +39,14 @@ def find_squares(points):
 
 squares = find_squares(trees)
 print(f"Squares found: {len(squares)}")
+# Keep the complete result for the count, but animate a representative subset
+# so a dense input does not produce tens of thousands of slow redraws.
+MAX_ANIMATED_SQUARES = 250
+if len(squares) > MAX_ANIMATED_SQUARES:
+    step = (len(squares) - 1) / (MAX_ANIMATED_SQUARES - 1)
+    animated_squares = [squares[round(i * step)] for i in range(MAX_ANIMATED_SQUARES)]
+else:
+    animated_squares = squares
 
 
 def animate_squares():
@@ -77,33 +85,29 @@ def animate_squares():
     corners = ax.scatter([], [], s=95, color="#ffd166", edgecolors="#fff3c4", linewidths=1.2, zorder=5)
     glow = ax.scatter([], [], s=230, color="#45d6b5", alpha=0.14, zorder=3)
 
-    # Each square takes four frames so its outline draws one edge at a time.
-    frames_per_square = 4
-    total_frames = max(1, len(squares) * frames_per_square)
+    # One frame per selected square keeps playback responsive on dense maps.
+    total_frames = max(1, len(animated_squares))
 
     def update(frame):
-        if not squares:
+        if not animated_squares:
             status.set_text("No squares found")
             counter.set_text("0 / 0")
             return [title, status, counter, progress, edge, corners, glow]
 
-        square_index = (frame // frames_per_square) % len(squares)
-        edge_step = frame % frames_per_square
-        square = squares[square_index]
+        square_index = frame % len(animated_squares)
+        square = animated_squares[square_index]
         center_r = sum(p[0] for p in square) / 4
         center_c = sum(p[1] for p in square) / 4
         ordered = sorted(square, key=lambda p: atan2(p[0] - center_r, p[1] - center_c))
         closed = ordered + [ordered[0]]
 
-        # Reveal one more side each frame, then reset for the next square.
-        visible = closed[: edge_step + 2]
-        edge.set_data([p[1] for p in visible], [p[0] for p in visible])
+        edge.set_data([p[1] for p in closed], [p[0] for p in closed])
         corner_xy = [(p[1], p[0]) for p in square]
         corners.set_offsets(corner_xy)
         glow.set_offsets(corner_xy)
         side_length = ((ordered[0][0] - ordered[1][0]) ** 2 + (ordered[0][1] - ordered[1][1]) ** 2) ** 0.5
         status.set_text(f"Square side length · {side_length:.1f} cells")
-        counter.set_text(f"{square_index + 1:03d} / {len(squares):03d}")
+        counter.set_text(f"{square_index + 1:03d} / {len(animated_squares):03d} · of {len(squares):,}")
         fraction = (frame + 1) / total_frames
         progress.set_data([0.02, 0.02 + 0.96 * fraction], [0.025, 0.025])
         return [title, status, counter, progress, edge, corners, glow]
@@ -112,7 +116,7 @@ def animate_squares():
         fig,
         update,
         frames=total_frames,
-        interval=180,
+        interval=60,
         repeat=True,
         blit=False,
     )
